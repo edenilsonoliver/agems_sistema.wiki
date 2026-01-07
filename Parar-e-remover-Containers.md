@@ -3,11 +3,13 @@ Este é o comando mais comum. Ele para a execução e apaga os containers, mas m
 
 powershell
 docker-compose down
+
 #2. Parar e remover Containers, Redes e Volumes (Dados)
 ⚠️ Atenção: Isso apaga o banco de dados permanentemente. Use se quiser recomeçar do zero.
 
 powershell
 docker-compose down -v
+
 #3. Parar e remover TUDO (Containers, Redes, Volumes e Imagens)
 Este é o verdadeiro "oposto" do docker-compose up --build. Ele apaga tudo que foi criado, incluindo a imagem Docker do seu projeto.
 
