@@ -1,204 +1,165 @@
 # 📘 1. CONCEITOS BÁSICOS
-Termo	O que é	Para que serve
-Repositório (repo)	É o projeto versionado, local (sua máquina) e remoto (GitHub).	Guarda o histórico completo do código.
-Branch	Uma “linha de trabalho” separada.	Permite desenvolver sem afetar o código principal.
-Commit	Um “salvamento” de alterações.	Cria um ponto de restauração no tempo.
-Merge	Combina o código de duas branches.	Usa-se para unir desenvolvimentos.
-Tag	Um marcador fixo (snapshot).	Marca versões estáveis, tipo “v1.0.0”.
-Pull	Baixa as últimas atualizações do GitHub.	Evita trabalhar com código desatualizado.
-Push	Envia suas alterações para o GitHub.	Atualiza o repositório remoto.
+- Repositório (repo)	É o projeto versionado, local (sua máquina) e remoto (GitHub).	Guarda o histórico completo do código.
+- Branch	Uma “linha de trabalho” separada.	Permite desenvolver sem afetar o código principal.
+- Commit	Um “salvamento” de alterações.	Cria um ponto de restauração no tempo.
+- Merge	Combina o código de duas branches.	Usa-se para unir desenvolvimentos.
+- Tag	Um marcador fixo (snapshot).	Marca versões estáveis, tipo “v1.0.0”.
+- Pull	Baixa as últimas atualizações do GitHub.	Evita trabalhar com código desatualizado.
+- Push	Envia suas alterações para o GitHub.	Atualiza o repositório remoto.
 
-# 🌳 2. ESTRUTURA DE BRANCHES DO PROJETO
-
-O fluxo que você vai usar é o Git Flow Simplificado, ideal para equipes pequenas e projetos com releases periódicos.
-
-main         ← código em produção (estável)
-│
-├── develop  ← código em desenvolvimento (testado)
-│
-├── feature/xxxx   ← novas funcionalidades
-│
-└── hotfix/xxxx    ← correções urgentes de versões antigas
+# ⚙️ 2. VISÃO GERAL DO FLUXO
+          ┌────────────────────┐
+          │   main (produção)  │
+          └────────┬───────────┘
+                   │
+           merge ← │ → cria nova versão (tag)
+                   │
+          ┌────────▼──────────┐
+          │ develop (integra) │
+          └────────┬──────────┘
+                   │
+         cria →   feature/nome
+                   │
+                   ▼
+         trabalha, commita, push
+                   │
+          merge → develop → main → tag
 
 # 🧱 3. FLUXO GERAL DE TRABALHO
-💡 Regra de ouro:
 
-“Nunca trabalhe diretamente na main.”
+💡 Regra de ouro: “Nunca trabalhe diretamente na main.”
 
-🔁 Ciclo padrão de desenvolvimento:
-Etapa	Branch	Ação	Comando principal
-1️⃣ Pegar as últimas versões	main / develop	Atualizar localmente	git pull origin main e git pull origin develop
-2️⃣ Criar uma nova funcionalidade	feature	Criar uma branch nova	git checkout -b feature/nome-funcionalidade develop
-3️⃣ Trabalhar normalmente	feature	Codar e fazer commits	git add . && git commit -m "Mensagem clara"
-4️⃣ Enviar a feature para o GitHub	feature	Subir alterações	git push origin feature/nome-funcionalidade
-5️⃣ Finalizar e integrar a feature	develop	Fazer merge	git checkout develop && git merge feature/nome-funcionalidade
-6️⃣ Publicar versão estável	main	Merge da develop e criar tag	git checkout main && git merge develop && git tag -a vX.X.X -m "Descrição"
-7️⃣ Subir tudo pro remoto	todas	Enviar ao GitHub	git push origin main && git push origin vX.X.X
+ 🔁 Ciclo padrão de desenvolvimento:
+  Etapa	                           Branch	| Ação	                | Comando principal
+ 1️⃣ Pegar as últimas versões	main / develop	Atualizar localmente	git pull origin main e git pull origin develop
 
-# 🧩 4. ROTINA DIÁRIA DE UM DESENVOLVEDOR
-Todo início do dia:
+ 2️⃣ Criar uma nova funcionalidade	feature	Criar uma branch nova	git checkout -b feature/nome-funcionalidade develop
+
+ 3️⃣ Trabalhar normalmente	feature	Codar e fazer commits	git add . && git commit -m "Mensagem clara"
+
+ 4️⃣ Enviar a feature para o GitHub	feature	Subir alterações	git push origin feature/nome-funcionalidade
+
+ 5️⃣ Finalizar e integrar a feature	develop	Fazer merge	git checkout develop && git merge feature/nome-funcionalidade
+
+ 6️⃣ Publicar versão estável	main	Merge da develop e criar tag	git checkout main && git merge develop && git tag -a vX.X.X -m "Descrição"
+
+ 7️⃣ Subir tudo pro remoto	todas	Enviar ao GitHub	git push origin main && git push origin vX.X.X
+
+# 🚀 PASSO A PASSO — CICLO DE UMA FEATURE
+
+1️⃣ Atualize sua base local
+
+Antes de qualquer coisa, sempre comece atualizado:
 - git checkout develop
 - git pull origin develop
 
 
-💡 Isso garante que você está com a versão mais atual do time.
+Assim você garante que sua develop local está igual à do GitHub.
 
-Criar sua branch de trabalho:
-git checkout -b feature/nova-tela-login develop
+2️⃣ Crie sua branch de feature
 
-
-Crie sempre a partir da develop, nunca da main.
-
-Trabalhar e salvar progressos:
-git add .
-git commit -m "Implementa tela de login com autenticação"
-
-Subir pro GitHub:
-git push origin feature/nova-tela-login
-
-Finalizar a feature:
-
-Depois de testar:
-
-git checkout develop
-git pull origin develop
-git merge feature/nova-tela-login
-git push origin develop
-
-# 🧱 5. LANÇAR UMA NOVA VERSÃO ESTÁVEL
-
-Quando develop estiver testada e pronta pra ir pra produção:
-
-git checkout main
-git pull origin main
-git merge develop
-git push origin main
+Crie a partir da develop: git checkout -b feature/nome-da-funcionalidade develop
 
 
-Agora crie a tag:
-
-git tag -a v0.0.7 -m "Versão 0.0.7 - ajustes no módulo de obrigações"
-git push origin v0.0.7
-
-
-💡 As tags são imutáveis, servem como “pontos de restauração”.
-
-# 🔒 6. COMO EVITAR PROBLEMAS EM EQUIPE
-⚙️ Regras de ouro de colaboração:
-
-Sempre dê pull antes de começar a trabalhar
-
-git pull origin develop
-
-
-Nunca edite a mesma branch que outro dev está usando.
-
-Cada dev cria sua própria feature/nomedev-funcionalidade.
-
-Evite commits genéricos.
-
-Escreva mensagens claras, exemplo:
-
-git commit -m "Corrige cálculo do TFG no módulo de gás"
-
-
-Resolva conflitos localmente.
-
-Se houver conflito no merge, o VS Code mostra os trechos.
-Mantenha a parte correta e salve antes de fazer o commit.
-
-Valide antes de mesclar na main.
-
-Tudo deve passar primeiro pela develop.
-
-Nunca use --force sem saber o que está fazendo.
-
-Esse comando pode apagar o trabalho de outros.
-
-# 🔁 7. ATUALIZANDO SUA BRANCH LOCAL
-
-Caso alguém do time tenha feito alterações:
-
-# estando na develop ou na sua feature
-git pull origin develop
-
-
-Se aparecer conflito:
-
-O VS Code mostrará as diferenças (conflict markers);
-
-Escolha qual código manter, salve e:
-
-git add .
-git commit -m "Resolve conflito de merge"
-git push
-
-# 🏷️ 8. TRABALHANDO COM TAGS (VERSÕES)
-Criar uma nova versão:
-git tag -a v0.0.7 -m "Descrição"
-git push origin v0.0.7
-
-Listar versões:
-git tag
-
-Ver detalhes de uma versão:
-git show v0.0.6
-
-Criar uma branch a partir de uma versão antiga:
-git checkout -b hotfix/v0.0.6-fix v0.0.6
-
-# 🧠 9. DICAS DE BOAS PRÁTICAS
-
-✅ Sempre comece do develop
-✅ Faça commits pequenos e descritivos
-✅ Evite mexer no mesmo arquivo que outro dev está editando
-✅ Revise seu código antes de mesclar
-✅ Marque versões com tags semânticas (ex: v1.2.3)
-✅ Use o VS Code pra visualizar branches, commits e merges (canto inferior esquerdo)
-
-# 🔄 10. CICLO DE PUBLICAÇÃO COMPLETO (RESUMO)
-feature → develop → main → tag → deploy
-
+💡 Dica: use nomes claros e curtos, sem espaço.
 Exemplo:
-# Cria e trabalha em uma feature
-git checkout -b feature/ajuste-relatorio develop
-git add .
-git commit -m "Ajusta layout do relatório"
-git push origin feature/ajuste-relatorio
 
-# Mescla na develop
-git checkout develop
-git pull origin develop
-git merge feature/ajuste-relatorio
-git push origin develop
+- feature/cadastro-usuario
+- feature/correcao-upload
+- feature/api-tarifas
 
-# Publica nova versão estável
-git checkout main
-git pull origin main
-git merge develop
-git tag -a v0.0.7 -m "Versão 0.0.7 - ajustes em relatórios"
-git push origin main
-git push origin v0.0.7
+3️⃣ Trabalhe normalmente
 
-# ⚙️ 11. ESTRUTURA FINAL DE FLUXO VISUAL
-(Trabalho diário)
-     ↓
-feature/nova-funcionalidade
-     ↓ merge
-develop (ambiente de testes)
-     ↓ merge
-main (versão estável)
-     ↓ tag
-v0.0.7 (snapshot da release)
+Edite arquivos, crie código, faça testes…
 
-# 💾 12. CHECKLIST DIÁRIO (resumo)
+Depois, salve seu progresso:
 
-1️⃣ git pull origin develop
-2️⃣ git checkout -b feature/...
-3️⃣ Trabalhar, git add ., git commit -m
-4️⃣ git push origin feature/...
-5️⃣ git merge feature/... na develop
-6️⃣ git push origin develop
-7️⃣ Quando estável, merge pra main
-8️⃣ Criar tag nova (git tag -a vX.X.X -m)
-9️⃣ git push origin vX.X.X
+- git add .
+- git commit -m "Implementa nova funcionalidade de cadastro de usuário"
+
+
+Se quiser várias etapas intermediárias:
+
+- git commit -m "Cria formulário de cadastro"
+- git commit -m "Adiciona validação de CPF"
+- git commit -m "Integra formulário ao backend"
+
+4️⃣ Envie sua branch pro GitHub
+
+Quando quiser compartilhar com o outro dev ou fazer backup:
+
+- git push origin feature/nome-da-funcionalidade
+
+5️⃣ Integração entre devs (sem conflito)
+
+Agora, Ed e o outro dev podem trabalhar em features diferentes, ao mesmo tempo, sem se atropelar:
+
+Dev	Branch	                   Objetivo
+Ed	feature/correcao-upload	   corrigindo upload
+Dev 2	feature/ajuste-dashboard   ajustando gráficos
+
+💡 Nenhum interfere no outro, porque cada um está em sua branch.
+
+6️⃣ Quando terminar sua feature
+
+Garanta que sua develop local está atualizada:
+
+- git checkout develop
+- git pull origin develop
+
+
+Traga o código da sua feature pra develop: git merge feature/nome-da-funcionalidade
+
+Teste tudo junto.
+
+Se estiver tudo certo, suba para o GitHub:
+
+- git push origin develop
+
+
+(Opcional) Apague a branch de feature:
+
+- git branch -d feature/nome-da-funcionalidade
+- git push origin --delete feature/nome-da-funcionalidade
+
+7️⃣ Publicar uma nova versão estável
+
+Quando as features estiverem testadas na develop:
+
+- git checkout main
+- git pull origin main
+- git merge develop
+- git push origin main
+
+
+Depois marque a versão:
+
+- git tag -a v0.0.7 -m "Versão 0.0.7 - novas funcionalidades"
+- git push origin v0.0.7
+
+# 💬 COORDENAÇÃO ENTRE 2 DEVS
+
+💡 Regras de ouro pra evitar conflitos
+Situação	             Regra
+Antes de começar o dia	     git pull origin develop
+Antes de criar uma feature   Sempre crie a partir da develop
+Durante o trabalho	     Commits pequenos e frequentes
+Antes de fazer merge	     git pull origin develop (garante estar atualizado)
+Após o merge	             git push origin develop
+Se houver conflito	     Resolva localmente com calma no VS Code, depois git add . && git commit -m "Resolve conflito"
+Depois de concluir	     Delete a feature (limpa o histórico)
+
+⚠️ Dicas ninjas — Evitar sobrescritas
+- Se vocês estiverem mexendo no mesmo módulo (ex: usuarios/views.py), antes de iniciar:
+- Converse rapidamente (“estou alterando o módulo de usuários agora”).
+- Dê git pull antes de começar.
+- Faça commits pequenos.
+- Evite --force push a não ser em casos realmente controlados.
+
+
+# 🧠 CONCLUSÃO
+
+Você e o outro dev devem trabalhar sempre em branches isoladas (feature/), criadas a partir da develop.
+ 
+- A develop é o ponto de integração (teste conjunto)
+- A main é o ponto de produção (versões estáveis com tag).
